@@ -1,5 +1,7 @@
 # Graph DSL
 
+[![tests](https://github.com/alefilippi2003/graph-dsl/actions/workflows/tests.yml/badge.svg)](https://github.com/alefilippi2003/graph-dsl/actions/workflows/tests.yml)
+
 A small domain-specific language for building and manipulating undirected graphs, with a full interpreter written in Python: grammar, parser, typed AST, and denotational-style semantics with an explicit environment and store.
 
 Built as the final project for the *Programming Languages with Lab* course (Linguaggi di programmazione con laboratorio). Keywords and code comments are in Italian.
@@ -48,8 +50,25 @@ Requires Python 3.10+.
 ```bash
 pip install -r requirements.txt
 python graph_dsl.py          # runs the 9 built-in example programs
-python graph_dsl.py --repl   # interactive interpreter (type `help` for the manual)
+python graph_dsl.py --repl   # interactive interpreter (`help` for the manual, `exit` or Ctrl-D to quit)
 ```
+
+In the REPL, variables and functions stay defined from one line to the next:
+
+```text
+GrafoDSL> var G = {A-B, B-C}
+GrafoDSL> PRINT DISTANZA(G, A, C)
+OUTPUT >> 2
+```
+
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
+
+The tests cover the built-in programs, the operators, scoping, the graph operations and the REPL. They run on every push with GitHub Actions.
 
 ## Example: static scoping
 

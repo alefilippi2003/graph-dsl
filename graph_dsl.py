@@ -529,8 +529,11 @@ def REPL():
                 print_help()
                 continue  
             
-            env, state = execute_seq(ast, env, state)
+            env, state = execute_seq(parse(text), env, state)
                 
+        except (EOFError, KeyboardInterrupt):  # Ctrl-D / Ctrl-C: uscita pulita
+            print()
+            break
         except Exception as e:
             print(f"ERRORE: {e}")
 
